@@ -175,6 +175,17 @@ body.locked{overflow:hidden}
 .card .ttl{font-family:"IM Fell English",serif;font-size:clamp(24px,4.4vw,32px);line-height:1.15;margin:.3em 0 1.1em}
 .card .btn{position:relative;z-index:1;color:#fff;background:#a8324d;border-color:#a8324d;min-width:180px}
 .card .foot{margin:22px 0 0;font-size:15px;font-style:italic;color:#6b5d4b}
+/* player */
+#player{position:fixed;z-index:60;left:50%;bottom:clamp(16px,6vh,48px);width:min(440px,calc(100vw - 32px));transform:translateX(-50%);transition:left .6s ease,transform .6s ease,width .6s ease,bottom .6s ease;font-family:"EB Garamond",serif}
+#player .lbl{margin:0 0 6px;text-align:center;font-style:italic;color:#1d2433}
+#player iframe{display:block;width:100%;height:80px;border:0;border-radius:12px;box-shadow:0 14px 30px #0d162659}
+#player .tab{display:none}
+body:not(.locked) #player{left:auto;right:16px;bottom:16px;transform:none;width:min(320px,calc(100vw - 32px))}
+body:not(.locked) #player .lbl{display:none}
+body:not(.locked) #player .tab{display:block;margin:0 0 6px auto;background:var(--deep);color:#eef2f8;border:0;border-radius:99px;padding:8px 14px;min-height:36px;font-size:15px}
+body:not(.locked) #player.min{transform:translateY(calc(100% - 44px))}
+#player .alt{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:48px;background:#1d2433;color:#fff;border-radius:12px;text-decoration:none}
+@media(max-width:600px){body:not(.locked) #player{right:12px;left:12px;width:auto}}
 /* invitation */
 #invitacion{background:var(--deep);color:#eef2f8}
 #invitacion .wrap{display:grid;place-items:center;text-align:center}
@@ -206,6 +217,11 @@ footer b{display:block;font-family:"IM Fell English",serif;font-style:normal;fon
 </style>
 </head>
 <body class="locked">
+<div id="player">
+ <p class="lbl">Dale play antes de entrar</p>
+ <button class="tab" id="ptab" aria-expanded="true">Ocultar música</button>
+ <div id="pbox"></div>
+</div>
 <div id="splash" role="dialog" aria-modal="true" aria-labelledby="spTo">
  <div class="card">
   <svg class="orn" viewBox="0 0 150 28" aria-hidden="true"><path d="M5 14h45M100 14h45" stroke="currentColor" stroke-width="1.2"/><path d="M75 4c-6 5-14 5-18 10 4 5 12 5 18 10 6-5 14-5 18-10-4-5-12-5-18-10z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="75" cy="14" r="2.5" fill="currentColor"/></svg>
@@ -300,7 +316,8 @@ footer b{display:block;font-family:"IM Fell English",serif;font-style:normal;fon
    TEXTOS PERSONALES. Cambia lo que va entre comillas.
    ===================================================================== */
 const CONFIG = {
-  nombre: "Valeria", // su nombre: aparece en la portada, el sobre, el saludo y la invitación
+  nombre: "Valeria",
+  cancion: "48PFfbnf0ZRcGCxO4zApPp", // «Flowers», Hadestown (Spotify) // su nombre: aparece en la portada, el sobre, el saludo y la invitación
   firma: "Hugo",
   inicial: "H",
   sobre: "A la señorita lectora",
@@ -334,6 +351,18 @@ const CONFIG = {
 /* ---------- carta ---------- */
 const $ = id => document.getElementById(id);
 const sp = $('splash');
+{ const id = CONFIG.cancion, box = $('pbox');
+  if (/github\.io$/.test(location.hostname)) {
+    const f = document.createElement('iframe');
+    f.src = 'https://open.spotify.com/embed/track/' + id + '?utm_source=generator';
+    f.title = 'Reproductor de Spotify'; f.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture'; f.loading = 'eager';
+    box.appendChild(f);
+  } else {
+    const a = document.createElement('a'); a.className = 'alt'; a.href = 'https://open.spotify.com/track/' + id; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = 'Escuchar «Flowers» en Spotify'; box.appendChild(a);
+  }
+  $('ptab').addEventListener('click', () => { const m = $('player').classList.toggle('min'); $('ptab').textContent = m ? 'Mostrar música' : 'Ocultar música'; $('ptab').setAttribute('aria-expanded', !m); });
+}
 if (CONFIG.nombre) $('spTo').textContent = 'Para ' + CONFIG.nombre;
 $('enter').addEventListener('click', () => { sp.classList.add('gone'); document.body.classList.remove('locked'); setTimeout(() => { sp.hidden = true; $('env').focus({preventScroll:true}); }, 900); });
 
