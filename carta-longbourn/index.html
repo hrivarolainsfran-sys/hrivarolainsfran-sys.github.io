@@ -520,7 +520,7 @@ $('iWhere').textContent = inv.donde;
 $('iNote').textContent = inv.nota || '';
 const wa = txt => 'https://wa.me/' + (inv.whatsapp || '') + '?text=' + encodeURIComponent(txt);
 $('yes').href = wa('¡Acepto encantada tu invitación a ' + inv.que.toLowerCase() + '! Llevaré mi ejemplar de Orgullo y prejuicio.');
-$('later').href = wa('¡Me encantaría! Ese domingo no puedo, pero lo coordinamos para otro día.');
+$('later').href = wa('¡Me encantaría! Estos domingos los tengo complicados, pero lo coordinamos para más adelante.');
 $('yes').addEventListener('click', () => { $('reply').textContent = 'Respuesta enviada con la cortesía debida. Que la señora Bennet no se entere.'; });
 $('later').addEventListener('click', () => { $('reply').textContent = 'Anotado. Elizabeth también se tomó su tiempo.'; });
 }
