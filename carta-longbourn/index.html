@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Una carta desde Longbourn</title>
-<meta name="claude:search" content="Página personal inspirada en Orgullo y prejuicio de Jane Austen: una carta que se abre desde un sobre lacrado, un test de qué personaje eres, citas del libro en español con notas personales, un mapa ilustrado de los lugares de la novela y una invitación de estilo Regencia. Estética de porcelana azul y papel antiguo, como una tarjeta de época.">
+<meta name="claude:search" content="Página personal inspirada en Orgullo y prejuicio de Jane Austen: una carta que se abre desde un sobre lacrado, citas del libro en español con notas personales, un juego de adivinar quién dijo cada frase, un programa de música de piano y una invitación de estilo Regencia. Estética de porcelana azul y papel antiguo, como una tarjeta de época.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&family=IM+Fell+English:ital@0;1&family=IM+Fell+French+Canon&display=swap" rel="stylesheet">
@@ -146,6 +146,9 @@ background-image:var(--grain),radial-gradient(ellipse at center,transparent 60%,
 .gopts button.ok{background:#3f7a52;border-color:#3f7a52;color:#fff}
 .gopts button.ko{background:var(--rose);border-color:var(--rose);color:#fff}
 .gfb{min-height:3.2em;margin:14px 0 0;font-style:italic;color:var(--soft)}
+.prize{font-family:"Pinyon Script",cursive;font-style:normal;font-size:26px;line-height:1.35;margin:0 0 18px}
+.lock{font-style:italic;color:var(--soft)}
+.gcard .n{color:var(--soft);font-style:italic}
 .tally{font-family:"IM Fell English",serif;font-size:40px;color:var(--rose);margin:0}
 .big{font-family:"IM Fell English",serif;font-size:clamp(48px,8vw,80px);color:var(--rose);line-height:1;margin:0 0 .2em}
 /* music */
@@ -192,7 +195,7 @@ footer b{display:block;font-family:"IM Fell English",serif;font-style:normal;fon
 <body>
 
 <nav aria-label="Secciones"><div class="wrap">
-<a href="#carta">La carta</a><a href="#quiz">¿Qué personaje eres?</a><a href="#citas">Citas</a><a href="#juego">¿Quién lo dijo?</a><a href="#mapa">El mapa</a><a href="#musica">Música</a><a href="#invitacion">Una invitación</a>
+<a href="#carta">La carta</a><a href="#citas">Citas</a><a href="#juego">¿Quién lo dijo?</a><a href="#musica">Música</a><a href="#invitacion">Una invitación</a>
 </div></nav>
 
 <header id="carta" class="band">
@@ -200,8 +203,8 @@ footer b{display:block;font-family:"IM Fell English",serif;font-style:normal;fon
 <div class="wrap">
  <div>
   <p class="cap" style="color:inherit;opacity:.8">Capítulo primero</p>
-  <h1><span class="script">Para una lectora de Longbourn</span>Una carta que llega a tiempo</h1>
-  <p class="lede">Elizabeth recibió la suya en el sendero de Rosings, a las ocho de la mañana. Esta es más breve, no trae malas noticias y no hace falta leerla dos veces para perdonar a nadie.</p>
+  <h1><span class="script" id="hTo">Para una lectora de Longbourn</span>Una página más para tu libro</h1>
+  <p class="lede">Elizabeth recibió su carta en el sendero de Rosings, a las ocho de la mañana. La tuya es más breve, no trae malas noticias y no hace falta leerla dos veces para perdonar a nadie.</p>
   <p class="lede">Rompe el lacre cuando quieras.</p>
  </div>
  <div class="stage">
@@ -226,21 +229,9 @@ footer b{display:block;font-family:"IM Fell English",serif;font-style:normal;fon
 </div>
 </header>
 
-<section id="quiz" class="band">
-<div class="wrap">
- <div>
-  <p class="cap">Capítulo segundo</p>
-  <h2>¿Qué personaje de la novela eres?</h2><svg class="flr" viewBox="0 0 220 22" aria-hidden="true"><path d="M4 11h78M138 11h78" stroke="currentColor"/><path d="M110 3c-5 4-12 4-16 8 4 4 11 4 16 8 5-4 12-4 16-8-4-4-11-4-16-8z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="110" cy="11" r="2.2" fill="currentColor"/><circle cx="88" cy="11" r="1.6" fill="currentColor"/><circle cx="132" cy="11" r="1.6" fill="currentColor"/></svg>
-  <p class="lede">Siete preguntas, sin trampa y sin la señora Bennet mirando. Contesta lo primero que te salga.</p>
-  <div class="steps" id="steps" aria-hidden="true"></div>
- </div>
- <div class="qcard" id="qcard" aria-live="polite"></div>
-</div>
-</section>
-
 <section id="citas" class="band">
 <div class="wrap center">
- <p class="cap">Capítulo tercero</p>
+ <p class="cap">Capítulo segundo</p>
  <h2>Frases que me hicieron pensar en ti</h2><svg class="flr" viewBox="0 0 220 22" aria-hidden="true"><path d="M4 11h78M138 11h78" stroke="currentColor"/><path d="M110 3c-5 4-12 4-16 8 4 4 11 4 16 8 5-4 12-4 16-8-4-4-11-4-16-8z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="110" cy="11" r="2.2" fill="currentColor"/><circle cx="88" cy="11" r="1.6" fill="currentColor"/><circle cx="132" cy="11" r="1.6" fill="currentColor"/></svg>
  <p class="lede">Sacadas de la traducción española, con su capítulo. Debajo de cada una, el porqué.</p>
  <div class="qs" id="qs"></div>
@@ -250,7 +241,7 @@ footer b{display:block;font-family:"IM Fell English",serif;font-style:normal;fon
 <section id="juego" class="band">
 <div class="wrap game">
  <div>
-  <p class="cap">Capítulo cuarto</p>
+  <p class="cap">Capítulo tercero</p>
   <h2>¿Quién lo dijo?</h2><svg class="flr" viewBox="0 0 220 22" aria-hidden="true"><path d="M4 11h78M138 11h78" stroke="currentColor"/><path d="M110 3c-5 4-12 4-16 8 4 4 11 4 16 8 5-4 12-4 16-8-4-4-11-4-16-8z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="110" cy="11" r="2.2" fill="currentColor"/><circle cx="88" cy="11" r="1.6" fill="currentColor"/><circle cx="132" cy="11" r="1.6" fill="currentColor"/></svg>
   <p class="lede">Ocho frases sacadas del libro. Tú, que te lo sabes casi de memoria, adivina quién las pronuncia.</p>
   <p class="tally" id="tally"></p>
@@ -259,37 +250,11 @@ footer b{display:block;font-family:"IM Fell English",serif;font-style:normal;fon
 </div>
 </section>
 
-<section id="mapa" class="band">
-<div class="wrap">
- <p class="cap">Capítulo quinto</p>
- <h2>De Longbourn a Pemberley</h2><svg class="flr" viewBox="0 0 220 22" aria-hidden="true"><path d="M4 11h78M138 11h78" stroke="currentColor"/><path d="M110 3c-5 4-12 4-16 8 4 4 11 4 16 8 5-4 12-4 16-8-4-4-11-4-16-8z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="110" cy="11" r="2.2" fill="currentColor"/><circle cx="88" cy="11" r="1.6" fill="currentColor"/><circle cx="132" cy="11" r="1.6" fill="currentColor"/></svg>
- <p class="lede">La novela cabe en un puñado de lugares. Toca uno para recordar qué pasó allí.</p>
- <div class="mapgrid">
-  <svg class="map" id="map" viewBox="0 0 600 760" role="group" aria-label="Mapa ilustrado de los lugares de la novela">
-   <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="7" height="7" fill="light-dark(#f3ecdb,#2a3346)" style="fill:var(--card)"/><path d="M0 0v7" stroke="var(--line)" stroke-width="1"/></pattern><pattern id="waves" width="40" height="16" patternUnits="userSpaceOnUse"><path d="M0 8q10-7 20 0t20 0" class="sea"/></pattern></defs>
-   <rect width="600" height="760" fill="url(#waves)" opacity=".7"/>
-   <path class="land" d="M250 30C300 20 360 60 380 120C400 190 430 250 470 300C520 330 578 360 572 430C566 482 522 500 520 520C500 532 470 535 450 545C482 556 542 566 546 602C550 642 520 680 470 690C420 700 360 712 300 706C240 700 180 712 120 726C80 736 40 746 28 736C40 710 90 690 130 670C160 650 190 620 200 590C180 572 150 576 128 560C108 540 140 500 120 470C90 440 100 380 140 350C170 330 190 300 180 260C170 210 200 150 220 100C230 70 220 45 250 30Z"/>
-   <g id="hills"></g><g id="trees"></g>
-   <path class="river" d="M215 560C260 548 300 560 340 548C370 540 390 552 420 546C440 542 452 545 470 540"/>
-   <path class="road" id="road" d="M355 422L335 470M355 422L398 448M335 470L405 540M405 540L490 586M490 586L405 540M355 422C330 330 300 240 300 160M300 160L348 196M355 422L405 690"/>
-   <text class="cty" x="250" y="108">Derbyshire</text>
-   <text class="cty" x="430" y="400">Hertfordshire</text>
-   <text class="cty" x="500" y="640">Kent</text>
-   <text class="cty" x="330" y="740">Sussex</text>
-   <g transform="translate(120 66)" aria-hidden="true"><rect x="-100" y="-34" width="200" height="68" fill="var(--card)" stroke="var(--rule)"/><rect x="-94" y="-28" width="188" height="56" fill="none" stroke="var(--rule)" stroke-width=".8"/><text text-anchor="middle" y="-4" style="font-family:IM Fell English;font-weight:400">Mapa de los condados</text><text text-anchor="middle" y="18" class="seat">donde transcurre la historia</text></g>
-   <g id="pins"></g>
-   <g transform="translate(548 716)" aria-hidden="true"><circle r="30" fill="none" stroke="var(--line)" stroke-width="1.5"/><path d="M0-30L7 0L0 30L-7 0Z" fill="var(--rose)" opacity=".8"/><path d="M-30 0L0-6L30 0L0 6Z" fill="var(--soft)" opacity=".5"/><text y="-36" text-anchor="middle" class="seat">N</text></g>
-  </svg>
-  <aside class="place" id="place" aria-live="polite"></aside>
- </div>
-</div>
-</section>
-
 <section id="musica" class="band">
 <div class="wrap center">
- <p class="cap">Capítulo sexto</p>
+ <p class="cap">Capítulo cuarto</p>
  <h2>Música para leer en Longbourn</h2><svg class="flr" viewBox="0 0 220 22" aria-hidden="true"><path d="M4 11h78M138 11h78" stroke="currentColor"/><path d="M110 3c-5 4-12 4-16 8 4 4 11 4 16 8 5-4 12-4 16-8-4-4-11-4-16-8z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="110" cy="11" r="2.2" fill="currentColor"/><circle cx="88" cy="11" r="1.6" fill="currentColor"/><circle cx="132" cy="11" r="1.6" fill="currentColor"/></svg>
- <p class="lede">Piano de la banda sonora y algunas piezas que se tocaban en los salones de la época. Para escucharla con el libro abierto.</p>
+ <p class="lede">Siete piezas: piano de la banda sonora, una danza inglesa y un nocturno de la época. Para escucharlas con el libro abierto.</p>
  <div class="prog">
   <p class="ptitle">Programa del recital</p>
   <ol id="prog"></ol>
@@ -303,7 +268,7 @@ footer b{display:block;font-family:"IM Fell English",serif;font-style:normal;fon
  <div class="inv">
   <svg class="orn" viewBox="0 0 150 28" aria-hidden="true"><path d="M5 14h45M100 14h45" stroke="currentColor" stroke-width="1.2"/><path d="M75 4c-6 5-14 5-18 10 4 5 12 5 18 10 6-5 14-5 18-10-4-5-12-5-18-10z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="75" cy="14" r="2.5" fill="currentColor"/></svg>
   <p class="from" id="iFrom"></p>
-  <p class="small">tiene el gusto de invitarla a</p>
+  <p class="small" id="iTo">tiene el gusto de invitarla a</p>
   <p class="what" id="iWhat"></p>
   <p class="when" id="iWhen"></p>
   <p class="when" id="iWhere"></p>
@@ -311,7 +276,7 @@ footer b{display:block;font-family:"IM Fell English",serif;font-style:normal;fon
    <a class="btn fill" id="yes" href="#" target="_blank" rel="noopener">Acepto encantada</a>
    <a class="btn" id="later" href="#" target="_blank" rel="noopener">Mejor otro día</a>
   </div>
-  <p class="small" style="margin-top:22px">Se ruega respuesta · Capítulo séptimo</p>
+  <p class="small" style="margin-top:22px">Se ruega respuesta · Capítulo quinto</p>
   <p class="wink">Prometo comportarme mejor que el señor Darcy en el baile de Meryton.</p>
  </div>
  <p class="reply" id="reply"></p>
@@ -325,6 +290,7 @@ footer b{display:block;font-family:"IM Fell English",serif;font-style:normal;fon
    TEXTOS PERSONALES. Cambia lo que va entre comillas.
    ===================================================================== */
 const CONFIG = {
+  nombre: "", // su nombre: aparece en la portada, el sobre, el saludo y la invitación
   firma: "Hugo",
   inicial: "H",
   sobre: "A la señorita lectora",
@@ -334,14 +300,14 @@ const CONFIG = {
     "No te alarmes al recibir esta carta: no pienso declarar nada apoyado en la repisa de una chimenea, ni acusarte de dos ofensas de naturaleza muy diversa.",
     "Solo quería hacer algo a la altura de lo mucho que te brilla la cara cuando hablas de este libro. Así que he pasado unas cuantas tardes entre Longbourn y Pemberley, intentando entender qué tiene esta historia para que la quieras tanto.",
     "Creo que ya lo sé: va de dos personas que se equivocan al juzgarse y tienen el valor de cambiar de opinión. Eso, y que Elizabeth es la persona más divertida de toda la novela. Me recuerda a alguien.",
-    "Abajo te he dejado un test, unas cuantas frases y un mapa. Y al final, una invitación. Sin presión: puedes contestarla como contestaría Elizabeth, con toda la franqueza del mundo."
+    "El libro ya lo tienes; esto es lo que no cabía en él. Abajo hay unas frases, un juego para lectoras expertas y un poco de música. Y al final, una invitación. Sin presión: puedes contestarla como contestaría Elizabeth, con toda la franqueza del mundo."
   ],
   posdata: "P. D.: Lo he releído una vez antes de enviarlo. Darcy lo habría reescrito tres.",
-  notaQuiz: "Sea cual sea tu resultado, yo ya tenía mi respuesta antes de que empezaras: eres la que mejor conversación tiene de todo el condado.",
+  notaPremio: "Ocho de ocho. Sabía que lo conseguirías: eres la única persona que conozco capaz de ganarle a Mary Bennet en su propio terreno. Gracias por contagiarme este libro.",
   // Una nota por cita, en el mismo orden que las citas de abajo
   notasCitas: [
-    "Porque tú también lo crees, y lo dices con la misma convicción que si fuera ley.",
-    "Porque conmigo hiciste justo lo contrario: me diste una primera impresión estupenda y no la has estropeado.",
+    "Ya sé que Caroline lo dice fingiendo, entre bostezo y bostezo. Tú lo dices en serio, y por eso te queda mejor.",
+    "Porque es la respuesta que daría yo si me preguntaran por qué me gusta tanto hablar contigo.",
     "Porque eres la única persona que conozco que defendería esta frase en una discusión.",
     "Porque es exactamente lo que pasa cuando una amistad se va haciendo importante.",
     "Porque me lo aplico: de este año pienso recordar sobre todo las conversaciones contigo.",
@@ -359,6 +325,7 @@ const CONFIG = {
 /* ---------- carta ---------- */
 const $ = id => document.getElementById(id);
 const env = $('env'), paper = $('paper'), hint = $('hint');
+if (CONFIG.nombre) { CONFIG.sobre = 'A la señorita ' + CONFIG.nombre; CONFIG.saludo = 'Querida ' + CONFIG.nombre + ':'; $('hTo').textContent = 'Para ' + CONFIG.nombre; }
 $('addr').textContent = CONFIG.sobre;
 $('sealTxt').textContent = CONFIG.inicial;
 $('lDate').textContent = CONFIG.fecha;
@@ -375,99 +342,16 @@ $('again').addEventListener('click', () => {
   paper.classList.remove('show'); env.style.display = ''; env.classList.remove('open'); hint.style.visibility = ''; env.focus();
 });
 
-/* ---------- quiz ---------- */
-const Q = [
-  ["Te invitan a un baile en Meryton. ¿Qué haces?", [
-    ["Voy, y me paso la noche comentando a la gente con mi mejor amiga", "liz"],
-    ["Bailo con quien me lo pida y pienso bien de todos", "jane"],
-    ["Me quedo junto a la pared hasta que alguien interesante me hable", "darcy"],
-    ["Bailo todas las piezas: para eso es un baile", "bingley"],
-    ["Mejor me quedo en casa con un libro", "bennet"]]],
-  ["Alguien te causa una mala primera impresión…", [
-    ["Lo comento con gracia y espero a ver si me equivoco", "liz"],
-    ["Seguro que tenía un mal día", "jane"],
-    ["La anoto. Mi buena opinión, una vez perdida, se pierde para siempre", "darcy"],
-    ["¿Mala impresión? Si todo el mundo es encantador", "bingley"],
-    ["Me sirve de entretenimiento para toda la semana", "bennet"]]],
-  ["Tu plan perfecto de domingo:", [
-    ["Un paseo largo por el campo, aunque acabe con el bajo del vestido embarrado", "liz"],
-    ["Una tarde tranquila con mi hermana", "jane"],
-    ["Mi biblioteca, sin visitas", "darcy"],
-    ["Organizar una cena con mucha gente", "bingley"],
-    ["Mi biblioteca, y que nadie me hable de matrimonios", "bennet"]]],
-  ["En una discusión, tu arma es…", [
-    ["La ironía", "liz"],
-    ["La paciencia", "jane"],
-    ["Una carta de dos pliegos muy bien argumentada", "darcy"],
-    ["Darle la razón a todos", "bingley"],
-    ["Un comentario seco que nadie ve venir", "bennet"]]],
-  ["¿Qué defecto reconoces?", [
-    ["Juzgo deprisa", "liz"],
-    ["Me cuesta ver la maldad en nadie", "jane"],
-    ["El orgullo, aunque lo llamo carácter", "darcy"],
-    ["Me dejo convencer con demasiada facilidad", "bingley"],
-    ["Me río de lo que debería tomarme en serio", "bennet"]]],
-  ["Te declaran su amor de una forma bastante ofensiva. ¿Respuesta?", [
-    ["Le digo exactamente lo que pienso, y con buena prosa", "liz"],
-    ["Le rechazo con tanta dulzura que casi me da las gracias", "jane"],
-    ["Nunca haría una declaración así… creo", "darcy"],
-    ["Me pongo tan nerviosa que acepto por educación", "bingley"],
-    ["Que hable con mi padre. O mejor, que no", "bennet"]]],
-  ["¿Qué lugar de la novela elegirías para vivir?", [
-    ["Longbourn, con todo su caos", "liz"],
-    ["Netherfield, con buena compañía", "jane"],
-    ["Pemberley, sin dudarlo", "darcy"],
-    ["Londres, en temporada", "bingley"],
-    ["Cualquiera con un despacho que cierre con llave", "bennet"]]]
-];
-const R = {
-  liz: ["Elizabeth Bennet", "Ingeniosa, rápida y con opiniones firmes, aunque no te importa cambiarlas cuando descubres que te equivocaste. Paseas sola, lees mucho y te ríes de lo ridículo sin perder la ternura."],
-  jane: ["Jane Bennet", "Ves lo mejor de cada persona y casi siempre aciertas. Tu calma es una fuerza que los demás tardan en reconocer, pero todos acaban apoyándose en ti."],
-  darcy: ["Fitzwilliam Darcy", "Reservada por fuera y muy leal por dentro. Te cuesta la primera conversación, pero cuando alguien te importa, harías cualquier cosa por esa persona sin pedir que se sepa."],
-  bingley: ["Charles Bingley", "Alegre, generosa y encantada con casi todo. Llenas cualquier salón de buen humor, y tu corazón es tan grande que a veces te lo tienen que recordar."],
-  bennet: ["El señor Bennet", "Tienes el humor más afilado de la casa y una biblioteca que defiendes como una fortaleza. Pocas cosas te alteran; casi todas te divierten."]
-};
-const steps = $('steps'), qc = $('qcard');
-steps.innerHTML = Q.map(() => '<i></i>').join('');
-let qi = 0, score = {};
-const portrait = c => `<svg viewBox="0 0 120 150" aria-hidden="true"><ellipse cx="60" cy="75" rx="56" ry="71" fill="var(--card)" stroke="var(--rose)" stroke-width="2"/><ellipse cx="60" cy="75" rx="49" ry="64" fill="none" stroke="var(--line)" stroke-dasharray="2 5"/>${
-  c === 'darcy' || c === 'bingley' || c === 'bennet'
-  ? '<path d="M60 36c-13 0-21 9-21 22 0 9 5 17 12 20l-2 8c-14 3-24 11-28 26h78c-4-15-14-23-28-26l-2-8c7-3 12-11 12-20 0-13-8-22-21-22z" fill="var(--soft)" opacity=".75"/><path d="M48 100l12 10 12-10" fill="none" stroke="var(--card)" stroke-width="3"/>'
-  : '<path d="M60 32c-15 0-24 10-23 24 0 8 3 14 8 18l-1 10c-15 3-24 12-28 28h88c-4-16-13-25-28-28l-1-10c5-4 8-10 8-18 1-14-8-24-23-24z" fill="var(--soft)" opacity=".75"/><circle cx="60" cy="30" r="9" fill="var(--soft)" opacity=".75"/>'}</svg>`;
-const drawQ = () => {
-  [...steps.children].forEach((s, i) => s.classList.toggle('on', i < qi));
-  if (qi >= Q.length) return drawR();
-  const [t, opts] = Q[qi];
-  qc.innerHTML = `<p class="n">Pregunta ${qi + 1} de ${Q.length}</p><h3></h3><div class="opts"></div>`;
-  qc.querySelector('h3').textContent = t;
-  const box = qc.querySelector('.opts');
-  opts.forEach(([label, k]) => {
-    const b = document.createElement('button'); b.textContent = label;
-    b.addEventListener('click', () => { score[k] = (score[k] || 0) + 1; qi++; drawQ(); });
-    box.appendChild(b);
-  });
-};
-const drawR = () => {
-  const best = Object.keys(R).reduce((a, k) => (score[k] || 0) > (score[a] || 0) ? k : a, 'liz');
-  const [name, desc] = R[best];
-  qc.innerHTML = `<div class="result">${portrait(best)}<div><p class="n">Eres…</p><p class="who"></p><p class="d"></p><p class="note"></p><button class="btn" id="redo">Repetir el test</button></div></div>`;
-  qc.querySelector('.who').textContent = name;
-  qc.querySelector('.d').textContent = desc;
-  qc.querySelector('.note').textContent = CONFIG.notaQuiz + ' ' + CONFIG.firma;
-  $('redo').addEventListener('click', () => { qi = 0; score = {}; drawQ(); });
-};
-drawQ();
-
 /* ---------- citas (texto de la traducción del PDF) ---------- */
 const C = [
   ["Bien mirado, creo que no hay nada tan divertido como leer. Cualquier otra cosa en seguida te cansa, pero un libro, nunca.", "Caroline Bingley", "Capítulo XI"],
-  ["No está mal, aunque no es lo bastante guapa como para tentarme.", "Darcy, sobre Elizabeth, en el baile de Meryton", "Capítulo III"],
+  ["¿Me admiraste por mi impertinencia? —Por tu vigor y por tu inteligencia.", "Elizabeth pregunta y Darcy responde", "Capítulo LX"],
   ["Yo siempre he considerado que la poesía es el alimento del amor.", "Darcy", "Capítulo IX"],
   ["No puedo concretar la hora, ni el sitio, ni la mirada, ni las palabras que pusieron los cimientos de mi amor. Hace bastante tiempo.", "Darcy, al final de la novela", "Capítulo LX"],
   ["Ha de aprender mi filosofía. Del pasado no tiene usted que recordar más que lo placentero.", "Elizabeth", "Capítulo LVIII"],
   ["Hasta este momento no me conocía a mí misma.", "Elizabeth, tras leer la carta", "Capítulo XXXVI"]
 ];
-$('qs').innerHTML = C.map((c, i) => `<article class="q"><blockquote></blockquote><p class="src"></p><button aria-expanded="false" data-i="${i}">¿Por qué esta?</button><div class="mine"><div><p></p></div></div><p class="pg">— ${["xi","iii","ix","lx","lviii","xxxvi"][i]} —</p></article>`).join('');
+$('qs').innerHTML = C.map((c, i) => `<article class="q"><blockquote></blockquote><p class="src"></p><button aria-expanded="false" data-i="${i}">¿Por qué esta?</button><div class="mine"><div><p></p></div></div><p class="pg">— ${["xi","lx","ix","lx","lviii","xxxvi"][i]} —</p></article>`).join('');
 [...$('qs').children].forEach((el, i) => {
   el.querySelector('blockquote').textContent = C[i][0];
   el.querySelector('.src').textContent = C[i][1] + ' · ' + C[i][2];
@@ -478,73 +362,6 @@ $('qs').innerHTML = C.map((c, i) => `<article class="q"><blockquote></blockquote
     b.setAttribute('aria-expanded', o); b.textContent = o ? 'Ocultar' : '¿Por qué esta?';
   });
 });
-
-/* ---------- mapa ---------- */
-const P = [
-  {id:"longbourn", n:"Longbourn", x:355, y:422, lx:-12, ly:-18, a:"end", k:"La casa de los Bennet · Hertfordshire",
-   t:"Cinco hermanas, una madre con nervios y un padre que se esconde en la biblioteca. Aquí empieza todo, con la noticia de que Netherfield se ha alquilado, y aquí vuelve Darcy al final para preguntar si los sentimientos de Elizabeth siguen siendo los mismos que en abril.",
-   c:"Si sus sentimientos son aún los mismos que en el pasado abril, dígamelo de una vez."},
-  {id:"meryton", n:"Meryton", x:398, y:448, lx:16, ly:6, a:"start", k:"El pueblo · Hertfordshire",
-   t:"El baile de los comentarios. Darcy declara a Elizabeth poco digna de un baile, ella lo oye y lo convierte en su mejor anécdota. También es el pueblo de los oficiales, de las cintas y de Wickham.",
-   c:"No está mal, aunque no es lo bastante guapa como para tentarme."},
-  {id:"netherfield", n:"Netherfield", x:335, y:470, lx:-14, ly:20, a:"end", k:"La finca alquilada por Bingley · Hertfordshire",
-   t:"Elizabeth llega a pie y con el vestido embarrado para cuidar a Jane. Días de libros, cartas y pullas en el salón. Más tarde, el baile en el que Darcy y Elizabeth discuten mientras bailan.",
-   c:"¿Prefieres leer a jugar? Es muy extraño."},
-  {id:"londres", n:"Londres", x:405, y:540, lx:16, ly:-8, a:"start", k:"Gracechurch Street, casa de los Gardiner",
-   t:"Jane pasa el invierno con los tíos esperando a Bingley, que no aparece. Al final, es aquí donde Darcy resuelve en secreto el desastre de Lydia y Wickham.",
-   c:""},
-  {id:"hunsford", n:"Hunsford", x:490, y:586, lx:0, ly:30, a:"middle", k:"La casa parroquial, junto a Rosings · Kent",
-   t:"La primera declaración, la peor de la literatura inglesa. A la mañana siguiente, en el sendero del parque, Darcy entrega su carta de dos pliegos escritos con letra apretada.",
-   c:"He luchado en vano. Ya no puedo más. Soy incapaz de contener mis sentimientos."},
-  {id:"pemberley", n:"Pemberley", x:300, y:160, lx:16, ly:-12, a:"start", k:"La finca de Darcy · Derbyshire",
-   t:"Elizabeth visita la casa creyendo que él no está. Él aparece, más amable de lo que ella podía imaginar, y ella empieza a entender lo que podría significar ser la señora de Pemberley.",
-   c:"Jamás había visto un lugar más favorecido por la naturaleza."},
-  {id:"lambton", n:"Lambton", x:348, y:196, lx:16, ly:18, a:"start", k:"El pueblo de la señora Gardiner · Derbyshire",
-   t:"En la posada, Elizabeth recibe las cartas de Jane: Lydia se ha fugado con Wickham. Darcy está delante cuando se entera, y se marcha sin decir lo que piensa hacer.",
-   c:"Mi hermana menor nos ha abandonado, se ha fugado."},
-  {id:"brighton", n:"Brighton", x:405, y:690, lx:0, ly:-22, a:"middle", k:"El campamento de los oficiales · Sussex",
-   t:"El sueño de Lydia y Kitty: un campamento lleno de uniformes. Lydia va de invitada de la señora Forster y vuelve, por así decirlo, casada.",
-   c:"¡Si al menos pudiéramos ir a Brighton!"}
-];
-const NS = 'http://www.w3.org/2000/svg', mk = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
-const hills = $('hills');
-[[250,140,60],[300,118,70],[350,140,56],[220,175,44],[380,175,40]].forEach(([x,y,w]) => {
-  hills.appendChild(mk('path', {class:'hill', d:`M${x-w} ${y}Q${x} ${y-w*.9} ${x+w} ${y}Z`}));
-  hills.appendChild(mk('path', {class:'hillsh', d:`M${x} ${y-w*.45}Q${x+w*.5} ${y-w*.25} ${x+w} ${y}L${x+w*.2} ${y}Z`}));
-});
-const trees = $('trees');
-[[275,195],[290,200],[262,205],[320,215],[300,222],[310,440],[300,455],[318,462],[430,625],[445,632],[230,400],[245,410],[200,470],[470,470],[485,480],[300,610],[315,620],[250,640],[420,300],[435,310]].forEach(([x,y]) => {
-  trees.appendChild(mk('rect', {x:x-1.5, y:y, width:3, height:9, fill:'var(--soft)', opacity:.5}));
-  trees.appendChild(mk('circle', {class:'tree', cx:x, cy:y-2, r:9}));
-  trees.appendChild(mk('path', {class:'treesh', d:`M${x} ${y-11}A9 9 0 0 1 ${x} ${y+7}Z`}));
-});
-const pins = $('pins'), place = $('place');
-const chips = document.createElement('div'); chips.className = 'chips';
-const show = id => {
-  const p = P.find(q => q.id === id) || P[0];
-  place.innerHTML = '<p class="kind"></p><h3></h3><p class="t"></p><blockquote></blockquote>';
-  place.querySelector('.kind').textContent = p.k;
-  place.querySelector('h3').textContent = p.n;
-  place.querySelector('.t').textContent = p.t;
-  const bq = place.querySelector('blockquote'); bq.textContent = '«' + p.c + '»'; bq.hidden = !p.c;
-  place.appendChild(chips);
-  pins.querySelectorAll('.pin').forEach(g => g.classList.toggle('on', g.dataset.id === p.id));
-  chips.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === p.id));
-};
-P.forEach(p => {
-  const g = mk('g', {class:'pin', tabindex:0, role:'button', 'aria-label':p.n, transform:`translate(${p.x} ${p.y})`});
-  g.dataset.id = p.id;
-  g.appendChild(mk('circle', {class:'o', r:11}));
-  g.appendChild(mk('circle', {class:'i', r:4}));
-  const tx = mk('text', {x:p.lx, y:p.ly, 'text-anchor':p.a}); tx.textContent = p.n; g.appendChild(tx);
-  g.addEventListener('click', () => show(p.id));
-  g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(p.id); } });
-  pins.appendChild(g);
-  const b = document.createElement('button'); b.textContent = p.n; b.dataset.id = p.id;
-  b.addEventListener('click', () => show(p.id));
-  chips.appendChild(b);
-});
-show('longbourn');
 
 /* ---------- ¿quién lo dijo? (frases del PDF) ---------- */
 const G = [
@@ -562,10 +379,11 @@ let gi = 0, ok = 0;
 const drawG = () => {
   tally.textContent = gi ? `${ok} de ${gi}` : '';
   if (gi >= G.length) {
-    const msg = ok === 8 ? 'Perfecto. La señorita Austen estaría orgullosa.' : ok >= 6 ? 'Casi perfecto. Lectora de las que releen.' : ok >= 4 ? 'Nada mal, aunque Mary Bennet te pediría que estudiaras más.' : 'Habrá que releerlo. Por suerte, es el mejor plan posible.';
-    gc.innerHTML = '<p class="n">Resultado</p><p class="big"></p><p class="m"></p><button class="btn" id="gAgain">Jugar otra vez</button>';
+    const msg = ok === 8 ? 'Perfecto. Has desbloqueado una nota:' : ok >= 6 ? 'Casi perfecto. Lectora de las que releen.' : ok >= 4 ? 'Nada mal, aunque Mary Bennet te pediría que estudiaras más.' : 'Habrá que releerlo. Por suerte, es el mejor plan posible.';
+    gc.innerHTML = '<p class="n">Resultado</p><p class="big"></p><p class="m"></p><p class="note prize" hidden></p><p class="lock" hidden>Acierta las 8 para desbloquear una nota escrita para ti.</p><button class="btn" id="gAgain">Jugar otra vez</button>';
     gc.querySelector('.big').textContent = ok + ' / ' + G.length;
     gc.querySelector('.m').textContent = msg;
+    const pr = gc.querySelector('.prize'); pr.textContent = CONFIG.notaPremio + ' ' + CONFIG.firma; pr.hidden = ok !== 8; gc.querySelector('.lock').hidden = ok === 8;
     $('gAgain').addEventListener('click', () => { gi = 0; ok = 0; drawG(); });
     return;
   }
@@ -593,17 +411,9 @@ const M = [
   ["Dawn", "Dario Marianelli · piano de Sam Sorensen", "7GHRGRf0bBeb0huActYr4n"],
   ["Meryton Townhall", "Dario Marianelli · piano de Sam Sorensen", "2nmXpyoFH9U8pkMJ6JFQAx"],
   ["Mr. Beveridge's Maggot", "Danza inglesa de 1695 · The Roses", "7mu8u3wzdTMIF40bYTLFvq"],
-  ["Another Dance", "Dario Marianelli · piano de Sam Sorensen", "00Mr9yGLIIdcfSu0DkADRE"],
   ["Liz on Top of the World", "Dario Marianelli · piano de Sam Sorensen", "4y8PR5DCr9V6P5uEIkn8k9"],
-  ["Sonata Hob. XVI:37, Allegro con brio", "Joseph Haydn · Jean-Efflam Bavouzet", "5QsiGCdd68KSOXQvWXaBTT"],
-  ["Leaving Netherfield", "Dario Marianelli · piano de Sam Sorensen", "0gvIktIullJ6pVLX5ADNaI"],
-  ["Georgiana", "Dario Marianelli · piano de Sam Sorensen", "46rSexdbXZrDPgOAVTIq1E"],
-  ["Sonata K. 331, Rondo alla turca", "Wolfgang Amadeus Mozart · Jenő Jandó", "7mStBPz0YTRlnsdzT5j2fK"],
   ["Darcy's Letter", "Dario Marianelli · piano de Sam Sorensen", "5ZHZFUZqcfv8z7DKByZ2c0"],
   ["Nocturno n.º 5", "John Field · Mattia Mondinelli", "5IDXqYayymzyXXDxDLFlaU"],
-  ["The Secret Life of Daydreams", "Dario Marianelli · piano de Sam Sorensen", "7v7EDOBXsv40Jtt3Ev6Wnb"],
-  ["Stars and Butterflies", "Dario Marianelli · piano de Sam Sorensen", "6LrRUH8ZZSUu7jP1NG4gG7"],
-  ["Your Hands Are Cold", "Dario Marianelli · piano de Sam Sorensen", "2ld5Ill8HD2WLcwbNqVPXQ"],
   ["Mrs. Darcy", "Dario Marianelli · piano de Sam Sorensen", "3GdM45oye61OX6XdWwERUj"]
 ];
 $('prog').innerHTML = M.map(m => `<li><div><b></b><span></span></div><a href="https://open.spotify.com/track/${m[2]}" target="_blank" rel="noopener">Escuchar</a></li>`).join('');
@@ -613,6 +423,7 @@ if (CONFIG.playlist) $('plLink').href = CONFIG.playlist; else $('plWrap').hidden
 /* ---------- invitación ---------- */
 const inv = CONFIG.invitacion;
 $('iFrom').textContent = CONFIG.firma;
+if (CONFIG.nombre) $('iTo').textContent = 'tiene el gusto de invitar a la señorita ' + CONFIG.nombre + ' a';
 $('iWhat').textContent = inv.que;
 $('iWhen').textContent = inv.cuando;
 $('iWhere').textContent = inv.donde;
