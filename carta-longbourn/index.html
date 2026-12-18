@@ -201,6 +201,7 @@ body:not(.locked) #player.min{transform:translateY(calc(100% - 44px))}
 .inv .btn{color:#3b3328}
 .inv .btn.fill{background:#a8324d;border-color:#a8324d;color:#fff}
 .inv .wink{margin:22px 0 0;font-size:15px;font-style:italic;color:#6b5d4b}
+.inv .bring{margin:18px auto 0;max-width:34ch;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:21px;line-height:1.35;color:#c4464f}
 .reply{min-height:1.6em;margin-top:22px;font-style:italic}
 footer{background:var(--deep);color:#b7c2d3;text-align:center;padding:0 16px 48px;font-style:italic;font-size:15px}
 footer b{display:block;font-family:"IM Fell English",serif;font-style:normal;font-weight:400;font-size:30px;color:#eef2f8;letter-spacing:.1em;margin-bottom:6px}
@@ -330,6 +331,7 @@ footer{background:var(--deep)}
   <p class="what" id="iWhat"></p>
   <p class="when" id="iWhen"></p>
   <p class="when" id="iWhere"></p>
+  <p class="bring" id="iNote"></p>
   <div class="rsvp">
    <a class="btn fill" id="yes" href="#" target="_blank" rel="noopener">Acepto encantada</a>
    <a class="btn" id="later" href="#" target="_blank" rel="noopener">Mejor otro día</a>
@@ -374,8 +376,9 @@ const CONFIG = {
   ],
   invitacion: {
     que: "Una tarde de libros y café",
-    cuando: "El sábado que tú elijas, a media tarde",
+    cuando: "El domingo que tú elijas, a media tarde",
     donde: "Primero la librería, luego el café de al lado",
+    nota: "Se ruega a la señorita que traiga consigo su ejemplar de Orgullo y prejuicio: hay páginas que merecen leerse en voz alta.",
     whatsapp: "595986629003" // tu número con prefijo, sin + ni espacios (ej. 34600111222). Vacío: ella elige el chat.
   }
 };
@@ -487,8 +490,9 @@ if (CONFIG.nombre) $('iTo').textContent = 'tiene el gusto de invitar a la señor
 $('iWhat').textContent = inv.que;
 $('iWhen').textContent = inv.cuando;
 $('iWhere').textContent = inv.donde;
+$('iNote').textContent = inv.nota || '';
 const wa = txt => 'https://wa.me/' + (inv.whatsapp || '') + '?text=' + encodeURIComponent(txt);
-$('yes').href = wa('Acepto encantada la invitación: ' + inv.que + '. ¿Qué día te viene bien?');
+$('yes').href = wa('Acepto encantada la invitación: ' + inv.que + '. ¿Qué domingo te viene bien? Llevaré mi libro.');
 $('later').href = wa('Me encantaría, pero mejor otro día. ¿Te propongo uno?');
 $('yes').addEventListener('click', () => { $('reply').textContent = 'Respuesta enviada con la cortesía debida. Que la señora Bennet no se entere.'; });
 $('later').addEventListener('click', () => { $('reply').textContent = 'Anotado. Elizabeth también se tomó su tiempo.'; });
