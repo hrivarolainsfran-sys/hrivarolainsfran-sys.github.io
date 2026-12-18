@@ -256,6 +256,10 @@ footer{background:var(--deep)}
 .folk.hero{width:min(100%,300px);margin-top:18px}
 .card .to{margin-top:.05em}
 @media(max-width:480px){.folk{width:min(100%,260px)}}
+.next{text-align:center;margin:32px 0 0}
+.next .btn{min-width:200px}
+.paper .next{margin-top:22px}.paper .next .btn{background:#2f5a3c;border-color:#2f5a3c;color:#fff}
+.step:not([hidden]){animation:rise .8s ease both}
 </style>
 </head>
 <body class="locked">
@@ -276,9 +280,7 @@ footer{background:var(--deep)}
  </div>
 </div>
 
-<nav aria-label="Secciones"><div class="wrap">
-<a href="#carta">La carta</a><a href="#citas">Citas</a><a href="#juego">¿Quién lo dijo?</a><a href="#invitacion">Una invitación</a>
-</div></nav>
+
 
 <header id="carta" class="band">
 <svg class="cameo" style="right:-30px;top:-20px;width:240px" viewBox="0 0 200 240" aria-hidden="true"><ellipse cx="100" cy="120" rx="92" ry="112" fill="none" stroke="#fff" stroke-width="2"/><ellipse cx="100" cy="120" rx="82" ry="102" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 6"/><path fill="#fff" opacity=".75" d="M104 40c-8-6-24-6-32 2-6 6-8 14-6 20-8 2-14 10-12 20 2 8 8 12 14 14-2 6-2 12 0 16l-6 10c-2 4 0 6 4 6l4 0c-2 4 0 8 4 8-2 4 0 8 4 10l2 8c2 6 8 8 14 6l6-2c2 6 2 14 0 20-14 4-28 12-36 26h104c-8-16-20-24-34-28-2-12 0-24 6-34 10-16 12-34 6-50-4-10-12-18-22-22 4-10 2-20-6-24z"/><circle cx="96" cy="34" r="12" fill="#fff" opacity=".75"/></svg>
@@ -305,6 +307,7 @@ footer{background:var(--deep)}
    <div id="lBody"></div>
    <p class="sign" id="lSign"></p>
    <p class="ps" id="lPs"></p>
+   <p class="next"><button class="btn fill" data-next="citas">Pasar la página</button></p>
   </article>
   <p class="hint" id="hint">Toca el sobre para abrirlo</p>
   <svg class="folk hero" viewBox="0 0 400 260" aria-hidden="true"><use href="#folk"/></svg>
@@ -312,16 +315,17 @@ footer{background:var(--deep)}
 </div>
 </header>
 
-<section id="citas" class="band">
+<section id="citas" class="band step" hidden>
 <div class="wrap center">
  <p class="cap">Capítulo segundo</p>
  <h2>Frases que me hicieron pensar en ti</h2><svg class="flr" viewBox="0 0 220 22" aria-hidden="true"><path d="M4 11h78M138 11h78" stroke="currentColor"/><path d="M110 3c-5 4-12 4-16 8 4 4 11 4 16 8 5-4 12-4 16-8-4-4-11-4-16-8z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="110" cy="11" r="2.2" fill="currentColor"/><circle cx="88" cy="11" r="1.6" fill="currentColor"/><circle cx="132" cy="11" r="1.6" fill="currentColor"/></svg>
  <p class="lede">Sacadas de la traducción española, con su capítulo. Debajo de cada una, el porqué.</p>
  <div class="qs" id="qs"></div>
+ <p class="next"><button class="btn fill" data-next="juego">Pasar la página</button></p>
 </div>
 </section>
 
-<section id="juego" class="band">
+<section id="juego" class="band step" hidden>
 <div class="wrap game">
  <div>
   <p class="cap">Capítulo tercero</p>
@@ -331,9 +335,10 @@ footer{background:var(--deep)}
  </div>
  <div class="gcard" id="gcard" aria-live="polite"></div>
 </div>
+<div class="wrap"><p class="next"><button class="btn fill" data-next="invitacion">Pasar la página</button></p></div>
 </section>
 
-<section id="invitacion" class="band">
+<section id="invitacion" class="band step" hidden>
 <div class="wrap">
  <div class="inv">
   <svg class="folk sm" viewBox="0 0 400 260" aria-hidden="true"><use href="#folk"/></svg>
@@ -354,7 +359,7 @@ footer{background:var(--deep)}
  <p class="reply" id="reply"></p>
 </div>
 </section>
-<footer><b>FIN</b>Con todo el respeto a la señorita Austen, que lo escribió mejor.</footer>
+<footer class="step" hidden><b>FIN</b>Con todo el respeto a la señorita Austen, que lo escribió mejor.</footer>
 
 <script>
 {
@@ -414,6 +419,12 @@ const sp = $('splash');
 if (CONFIG.nombre) $('spTo').textContent = 'Para ' + CONFIG.nombre;
 $('enter').addEventListener('click', () => { try { window.__spc && window.__spc.play(); } catch (e) {} sp.classList.add('gone'); document.body.classList.remove('locked'); setTimeout(() => { sp.hidden = true; $('env').focus({preventScroll:true}); }, 900); });
 
+document.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', () => {
+  const t = $(b.dataset.next); t.hidden = false;
+  if (b.dataset.next === 'invitacion') document.querySelector('footer').hidden = false;
+  b.closest('.next').hidden = true;
+  t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+}));
 const env = $('env'), paper = $('paper'), hint = $('hint');
 if (CONFIG.nombre) { CONFIG.sobre = 'A la señorita ' + CONFIG.nombre; CONFIG.saludo = 'Querida ' + CONFIG.nombre + ':'; $('hTo').textContent = 'Para ' + CONFIG.nombre; }
 $('addr').textContent = CONFIG.sobre;
