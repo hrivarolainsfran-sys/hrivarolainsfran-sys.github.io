@@ -16,7 +16,7 @@
 <link rel="artifact-thumbnail" href="preview.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&family=IM+Fell+English:ital@0;1&family=IM+Fell+French+Canon&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&family=IM+Fell+English:ital@0;1&family=Cinzel:wght@500;600&family=IM+Fell+French+Canon&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#121926);--ink:light-dark(#1d2433,#eef2f8);--soft:light-dark(#4a5568,#b7c2d3);
@@ -214,6 +214,38 @@ footer b{display:block;font-family:"IM Fell English",serif;font-style:normal;fon
 }
 @media(max-width:480px){.result{grid-template-columns:minmax(0,1fr)}.result svg{width:90px;height:112px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* ===== paleta de la edición del libro ===== */
+:root{--bg:light-dark(#e3eee1,#16231a);--paperbg:light-dark(#e3eee1,#16231a);--ink:light-dark(#22322a,#ecf2ea);--soft:light-dark(#4e6155,#b6c7ba);
+--wedg:light-dark(#e3eee1,#1c2c21);--deep:light-dark(#2f5a3c,#0f1a12);--rose:light-dark(#c4464f,#f08f95);--line:light-dark(#b9d0b5,#35503d);
+--rule:light-dark(#5f8f55,#7fae74);--card:light-dark(#fbf8ef,#1f3125);--gold:light-dark(#8a6a1f,#e0bf6a);--blue:#6f8fd0;--paper:#fbf6ea;--seal:#c4464f;
+--folk:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22%3E%3Ccircle cx=%2224%22 cy=%2221%22 r=%223.6%22 fill=%22%23f2a7a3%22/%3E%3Ccircle cx=%2229%22 cy=%2224.5%22 r=%223.6%22 fill=%22%23f2a7a3%22/%3E%3Ccircle cx=%2227%22 cy=%2230.5%22 r=%223.6%22 fill=%22%23f2a7a3%22/%3E%3Ccircle cx=%2221%22 cy=%2230.5%22 r=%223.6%22 fill=%22%23f2a7a3%22/%3E%3Ccircle cx=%2219%22 cy=%2224.5%22 r=%223.6%22 fill=%22%23f2a7a3%22/%3E%3Ccircle cx=%2224%22 cy=%2226%22 r=%222.6%22 fill=%22%23d9534f%22/%3E%3Cpath d=%22M84 88V77%22 stroke=%22%234f7d4f%22 stroke-width=%221.4%22/%3E%3Cpath d=%22M84 84q-6-2-7-7q5 1 7 5M84 84q6-2 7-7q-5 1-7 5%22 fill=%22%236f9a5f%22/%3E%3Cpath d=%22M79 68q0 9 5 9q5 0 5-9l-2.5 3-2.5-4-2.5 4z%22 fill=%22%237f9bd8%22/%3E%3Cpath d=%22M70 20q6-6 12 0q-6 6-12 0zM96 34q6-6 12 0q-6 6-12 0z%22 fill=%22%237aa36a%22 opacity=%22.8%22/%3E%3Ccircle cx=%2240%22 cy=%2292%22 r=%222%22 fill=%22%23d9534f%22/%3E%3Ccircle cx=%2248%22 cy=%2298%22 r=%222%22 fill=%22%23d9534f%22/%3E%3Ccircle cx=%22108%22 cy=%22104%22 r=%222%22 fill=%22%23e8a43a%22/%3E%3C/svg%3E");--edge:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2248%22 height=%2216%22%3E%3Crect width=%2248%22 height=%2216%22 fill=%22%23f4c6c0%22/%3E%3Ccircle cx=%2212%22 cy=%223%22 r=%222.6%22 fill=%22%23e7706a%22/%3E%3Ccircle cx=%2217%22 cy=%226.5%22 r=%222.6%22 fill=%22%23e7706a%22/%3E%3Ccircle cx=%2215%22 cy=%2212.5%22 r=%222.6%22 fill=%22%23e7706a%22/%3E%3Ccircle cx=%229%22 cy=%2212.5%22 r=%222.6%22 fill=%22%23e7706a%22/%3E%3Ccircle cx=%227%22 cy=%226.5%22 r=%222.6%22 fill=%22%23e7706a%22/%3E%3Ccircle cx=%2212%22 cy=%228%22 r=%221.8%22 fill=%22%23f2b33d%22/%3E%3Cpath d=%22M30 4q5 4 0 8q-5-4 0-8z%22 fill=%22%235f8f55%22/%3E%3Ccircle cx=%2240%22 cy=%2211%22 r=%222.2%22 fill=%22%23f08a3c%22/%3E%3C/svg%3E")}
+h1,h2{font-family:"Cinzel","IM Fell English",serif;font-weight:500;color:var(--gold);letter-spacing:.02em}
+h3{font-family:"Cinzel","IM Fell English",serif;font-weight:500}
+#carta h1{color:var(--gold)}#carta h1 .script{color:var(--rose)!important;letter-spacing:0;font-family:"Cormorant Garamond",serif}
+#carta{background:var(--wedg);border-bottom:0}
+.cameo{display:none}
+#carta::after,nav::after,#invitacion::before{content:"";display:block;position:absolute;left:0;right:0;height:16px;background:var(--edge)}
+#carta::after{bottom:0}
+nav{border-bottom:0;position:sticky}nav::after{bottom:-16px;height:8px;background-size:24px 8px}
+#invitacion{position:relative;background:var(--deep)}#invitacion::before{top:0}
+#splash{background:var(--folk),var(--wedg)}
+#splash::before{content:"";position:absolute;inset:0 0 auto 0;height:16px;background:var(--edge)}
+#splash::after{content:"";position:absolute;inset:auto 0 0 0;height:16px;background:var(--edge)}
+.card{border:2px solid #5f8f55;border-radius:6px}
+.card::before{border:1.5px dashed #e7908a;inset:10px;border-radius:4px}.card::after{border:2px solid #5f8f55;inset:16px;border-radius:3px}
+.card .ttl{font-family:"Cinzel",serif;color:#8a6a1f;letter-spacing:.03em}
+.card .to{color:#c4464f}.card .orn,.inv .orn{color:#c4464f}
+.card .btn,.inv .btn.fill{background:#2f5a3c;border-color:#2f5a3c}
+.inv::before{border:1.5px dashed #e7908a;border-radius:4px}.inv::after{border:2px solid #5f8f55;border-radius:3px}
+.inv .what{font-family:"Cinzel",serif;color:#8a6a1f}
+.env .seal{background:radial-gradient(circle at 35% 30%,#e0646c,#c4464f 60%,#8e2a33);box-shadow:0 3px 0 #7a2129,inset 0 0 0 5px #ffffff1f}
+.q,.gcard,.qcard,.prog,.place{border-color:var(--rule);outline-color:var(--rule)}
+.q blockquote::before,.q blockquote::after,.gcard blockquote::before,.gcard blockquote::after{color:var(--rose)}
+.cap{color:var(--rose)}
+.flr{color:var(--rule)}
+footer{background:var(--deep)}
+#player iframe{box-shadow:0 14px 30px #1d33244d}
 </style>
 </head>
 <body class="locked">
