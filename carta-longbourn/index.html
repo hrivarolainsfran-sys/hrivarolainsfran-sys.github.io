@@ -389,9 +389,9 @@ const CONFIG = {
   notasCitas: [
     "Ya sé que Caroline lo dice fingiendo, entre bostezo y bostezo. Tú lo dices en serio, y por eso te queda mejor.",
     "Porque es la respuesta que daría yo si me preguntaran por qué me gusta tanto hablar contigo.",
-    "Porque eres la única persona que conozco que defendería esta frase en una discusión.",
-    "Porque es exactamente lo que pasa cuando una amistad se va haciendo importante.",
-    "Porque me lo aplico: de este año pienso recordar sobre todo las conversaciones contigo.",
+    "Tú sí eres gran lectora, pero me gusta que también encuentres placer en tantas cosas: un café, una buena charla o un dato curioso de 1813.",
+    "Porque contigo las conversaciones siempre terminan en risa, y eso no lo consigue cualquiera.",
+    "Porque es buena filosofía para cerrar el año: quedarse con lo bueno. Y en mi lista de lo bueno están nuestras charlas sobre libros.",
     "Porque a veces una conversación cambia la opinión que uno tiene de sí mismo. A mí me ha pasado hablando contigo."
   ],
   invitacion: {
@@ -450,12 +450,12 @@ $('again').addEventListener('click', () => {
 const C = [
   ["Bien mirado, creo que no hay nada tan divertido como leer. Cualquier otra cosa en seguida te cansa, pero un libro, nunca.", "Caroline Bingley", "Capítulo XI"],
   ["¿Me admiraste por mi impertinencia? —Por tu vigor y por tu inteligencia.", "Elizabeth pregunta y Darcy responde", "Capítulo LX"],
-  ["Yo siempre he considerado que la poesía es el alimento del amor.", "Darcy", "Capítulo IX"],
-  ["No puedo concretar la hora, ni el sitio, ni la mirada, ni las palabras que pusieron los cimientos de mi amor. Hace bastante tiempo.", "Darcy, al final de la novela", "Capítulo LX"],
+  ["No soy una gran lectora y encuentro placer en muchas cosas.", "Elizabeth, cuando Caroline la llama gran lectora", "Capítulo VIII"],
+  ["Las insensateces, las tonterías, los caprichos y las inconsecuencias son las cosas que verdaderamente me divierten, lo confieso, y me río de ellas siempre que puedo.", "Elizabeth a Darcy, en Netherfield", "Capítulo XI"],
   ["Ha de aprender mi filosofía. Del pasado no tiene usted que recordar más que lo placentero.", "Elizabeth", "Capítulo LVIII"],
   ["Hasta este momento no me conocía a mí misma.", "Elizabeth, tras leer la carta", "Capítulo XXXVI"]
 ];
-$('qs').innerHTML = C.map((c, i) => `<article class="q"><blockquote></blockquote><p class="src"></p><button aria-expanded="false" data-i="${i}">¿Por qué esta?</button><div class="mine"><div><p></p></div></div><p class="pg">— ${["xi","lx","ix","lx","lviii","xxxvi"][i]} —</p></article>`).join('');
+$('qs').innerHTML = C.map((c, i) => `<article class="q"><blockquote></blockquote><p class="src"></p><button aria-expanded="false" data-i="${i}">¿Por qué esta?</button><div class="mine"><div><p></p></div></div><p class="pg">— ${["xi","lx","viii","xi","lviii","xxxvi"][i]} —</p></article>`).join('');
 [...$('qs').children].forEach((el, i) => {
   el.querySelector('blockquote').textContent = C[i][0];
   el.querySelector('.src').textContent = C[i][1] + ' · ' + C[i][2];
