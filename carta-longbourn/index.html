@@ -185,7 +185,10 @@ body:not(.locked) #player .full{background:var(--card);border-radius:8px;margin-
 body:not(.locked) #player{left:auto;right:16px;bottom:16px;transform:none;width:min(320px,calc(100vw - 32px))}
 body:not(.locked) #player .lbl{display:none}
 body:not(.locked) #player .tab{display:block;margin:0 0 6px auto;background:var(--deep);color:#eef2f8;border:0;border-radius:99px;padding:8px 14px;min-height:36px;font-size:15px}
-body:not(.locked) #player.min{transform:translateY(calc(100% - 44px))}
+body:not(.locked) #player.min{transform:translateY(calc(100% - 40px));pointer-events:none}
+body:not(.locked) #player.min .tab{pointer-events:auto}
+body:not(.locked){padding-bottom:72px}
+body:not(.locked) #player:not(.min)~*{scroll-margin-bottom:220px}
 #player .alt{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:48px;background:#1d2433;color:#fff;border-radius:12px;text-decoration:none}
 @media(max-width:600px){body:not(.locked) #player{right:12px;left:12px;width:auto}}
 /* invitation */
@@ -417,7 +420,7 @@ const sp = $('splash');
   $('ptab').addEventListener('click', () => { const m = $('player').classList.toggle('min'); $('ptab').textContent = m ? 'Mostrar música' : 'Ocultar música'; $('ptab').setAttribute('aria-expanded', !m); });
 }
 if (CONFIG.nombre) $('spTo').textContent = 'Para ' + CONFIG.nombre;
-$('enter').addEventListener('click', () => { try { window.__spc && window.__spc.play(); } catch (e) {} sp.classList.add('gone'); document.body.classList.remove('locked'); setTimeout(() => { sp.hidden = true; $('env').focus({preventScroll:true}); }, 900); });
+$('enter').addEventListener('click', () => { try { window.__spc && window.__spc.play(); } catch (e) {} $('player').classList.add('min'); $('ptab').textContent = 'Mostrar música'; $('ptab').setAttribute('aria-expanded', false); sp.classList.add('gone'); document.body.classList.remove('locked'); setTimeout(() => { sp.hidden = true; $('env').focus({preventScroll:true}); }, 900); });
 
 document.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', () => {
   const t = $(b.dataset.next); t.hidden = false;
