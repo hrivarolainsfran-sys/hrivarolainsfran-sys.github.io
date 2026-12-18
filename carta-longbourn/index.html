@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Una carta desde Longbourn</title>
+<meta name="claude:search" content="Página personal inspirada en Orgullo y prejuicio de Jane Austen: una carta que se abre desde un sobre lacrado, un test de qué personaje eres, citas del libro en español con notas personales, un mapa ilustrado de los lugares de la novela y una invitación de estilo Regencia. Estética de porcelana azul y papel antiguo, como una tarjeta de época.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121926);--ink:light-dark(#1d2433,#eef2f8);--soft:light-dark(#4a5568,#b7c2d3);
+--wedg:light-dark(#86a4c8,#26354d);--pale2:light-dark(#e8eff7,#182233);
+--deep:light-dark(#2c3f5e,#0c121c);--rose:light-dark(#a8324d,#e58aa0);--line:light-dark(#c9d6e6,#33445f);
+--paper:#f7f1e3;--pink:#2a241d;--seal:#9e2b45;--card:light-dark(#ffffff,#1c2638)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "EB Garamond",Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(38px,6vw,56px)}h2{font-size:clamp(32px,4.4vw,46px)}h3{font-size:24px}
+p{margin:0 0 1em}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lede{color:var(--soft);max-width:60ch;font-size:18px}
+.script{font-family:"Pinyon Script",cursive;font-weight:400}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#eef2f8}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px);justify-content:safe center}
+nav a{flex:none;color:inherit;text-decoration:none;padding:10px 14px;border-radius:99px;font-size:16px}
+nav a:hover{background:#ffffff1f}
+
+/* hero */
+#carta{background:var(--wedg);position:relative;overflow:hidden}
+#carta .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);align-items:center;min-height:min(78vh,720px)}
+#carta h1 .script{display:block;font-size:.62em;margin-bottom:.15em;color:var(--deep)}
+:root[data-theme=dark] #carta h1 .script{color:#c9d6e6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #carta h1 .script{color:#c9d6e6}}
+#carta .lede{color:inherit;opacity:.85}
+.cameo{position:absolute;opacity:.35;pointer-events:none}
+.stage{display:grid;place-items:center;min-height:420px;perspective:1200px}
+.env{position:relative;width:min(100%,460px);aspect-ratio:1.55;border:0;padding:0;background:none;filter:drop-shadow(0 22px 28px #0d16264d)}
+.env .back{position:absolute;inset:0;background:#efe6d2;border-radius:6px}
+.env .letter{position:absolute;left:6%;right:6%;top:8%;height:86%;background:var(--paper);border-radius:3px;transition:transform .9s cubic-bezier(.3,.7,.2,1) .35s;color:var(--pink);font-family:"Pinyon Script",cursive;font-size:clamp(20px,4vw,28px);display:grid;place-items:start center;padding-top:8%}
+.env .front{position:absolute;inset:0;border-radius:6px;background:linear-gradient(160deg,#f6eedc,#e7dcc3);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.env .addr{position:absolute;left:0;right:0;bottom:14%;text-align:center;color:#3b3328;font-family:"Pinyon Script",cursive;font-size:clamp(22px,4.4vw,32px)}
+.env .flap{position:absolute;left:0;right:0;top:0;height:60%;background:linear-gradient(180deg,#e9dfc8,#dccfb2);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s ease;z-index:2}
+.env .seal{position:absolute;left:50%;top:60%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c4475f,var(--seal) 60%,#6e1a2e);z-index:3;display:grid;place-items:center;color:#f3d6dc;font-family:"Pinyon Script",cursive;font-size:34px;box-shadow:0 3px 0 #5a1424,inset 0 0 0 5px #ffffff1a;transition:opacity .3s}
+.env:hover .seal{transform:scale(1.05)}
+.hint{margin-top:18px;text-align:center;font-style:italic}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .seal{opacity:0}
+.env.open .letter{transform:translateY(-62%)}
+.paper{display:none;background:var(--paper);color:var(--pink);border-radius:4px;padding:clamp(24px,5vw,52px);box-shadow:0 24px 50px #0d162640;max-width:620px;width:100%;font-size:18px;position:relative;
+background-image:repeating-linear-gradient(transparent 0 33px,#d9cdb31f 33px 34px)}
+.paper.show{display:block;animation:rise .8s ease both}
+.paper .date{text-align:right;font-style:italic;color:#6b5d4b;font-size:16px}
+.paper .hello{font-family:"Pinyon Script",cursive;font-size:32px;margin:.3em 0 .5em}
+.paper .sign{font-family:"Pinyon Script",cursive;font-size:38px;text-align:right;margin:.2em 0 0}
+.paper .ps{font-size:16px;font-style:italic;color:#6b5d4b;border-top:1px solid #d9cdb3;padding-top:12px;margin-top:18px}
+.paper .again{position:absolute;top:10px;left:12px;background:none;border:0;color:#6b5d4b;font-size:15px;padding:10px;text-decoration:underline}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+
+/* quiz */
+#quiz{background:var(--bg)}
+#quiz .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:start}
+.steps{display:flex;gap:6px;margin:18px 0 0}
+.steps i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.steps i.on{background:var(--rose)}
+.qcard{background:var(--pale2);border-radius:14px;padding:clamp(20px,4vw,40px);min-height:420px}
+.qcard .n{color:var(--soft);font-style:italic}
+.qcard h3{font-size:clamp(24px,3vw,30px);margin:.2em 0 .8em}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-height:52px;font-size:17px;transition:border-color .2s,transform .2s}
+.opts button:hover{border-color:var(--rose);transform:translateX(4px)}
+.result{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;align-items:start}
+.result svg{width:120px;height:150px}
+.result .who{font-family:"Cormorant Garamond",serif;font-size:clamp(34px,4.5vw,46px);line-height:1.05;margin:0 0 .3em;color:var(--rose)}
+.note{background:var(--card);border-left:3px solid var(--rose);padding:14px 18px;border-radius:0 10px 10px 0;font-style:italic}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;border-radius:99px;border:1px solid currentColor;background:none;color:inherit;text-decoration:none;font-size:17px}
+.btn.fill{background:var(--rose);border-color:var(--rose);color:#fff}
+:root[data-theme=dark] .btn.fill{color:#1b0f14}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.fill{color:#1b0f14}}
+
+/* quotes */
+#citas{background:var(--pale2)}
+.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px;margin-top:28px}
+.q{background:var(--card);border-radius:14px;padding:26px 24px 18px;display:flex;flex-direction:column}
+.q blockquote{margin:0;font-family:"Cormorant Garamond",serif;font-size:23px;line-height:1.3;font-style:italic}
+.q blockquote::before{content:"«";color:var(--rose)}.q blockquote::after{content:"»";color:var(--rose)}
+.q .src{color:var(--soft);font-size:15px;margin:12px 0 10px}
+.q button{margin-top:auto;align-self:flex-start;background:none;border:0;color:var(--rose);padding:10px 0;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+.q .mine{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.q .mine>div{overflow:hidden}
+.q .mine p{margin:8px 0 6px;padding:12px 14px;background:var(--pale2);border-radius:8px;font-style:italic}
+.q.open .mine{grid-template-rows:1fr}
+
+/* map */
+#mapa{background:var(--bg)}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(20px,4vw,56px);align-items:start;margin-top:24px}
+.map{width:100%;height:auto;display:block;border-radius:16px;background:var(--pale2)}
+.map .land{fill:light-dark(#f3ecdb,#2a3346);stroke:light-dark(#b9a98a,#55657f);stroke-width:2}
+.map .sea{stroke:light-dark(#b9cbe0,#2d3d57);fill:none;stroke-width:1.4}
+.map .hill{fill:light-dark(#d9ccb0,#3a4559)}.map .hillsh{fill:light-dark(#c7b896,#323c4f)}
+.map .tree{fill:light-dark(#8ea381,#4f6658)}.map .treesh{fill:light-dark(#71876a,#3d5246)}
+.map .river{fill:none;stroke:light-dark(#9db6d3,#4a6385);stroke-width:3;stroke-linecap:round}
+.map .road{fill:none;stroke:var(--rose);stroke-width:2.2;stroke-dasharray:2 7;stroke-linecap:round;opacity:.75}
+.map .pin{cursor:pointer}
+.map .pin circle.o{fill:var(--card);stroke:var(--rose);stroke-width:3;transition:r .2s}
+.map .pin circle.i{fill:var(--rose)}
+.map .pin.on circle.o{fill:var(--rose)}
+.map .pin.on circle.i{fill:var(--card)}
+.map .pin:hover circle.o,.map .pin:focus circle.o{r:14}
+.map .pin:focus{outline:none}
+.map text{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:19px;fill:var(--ink);paint-order:stroke;stroke:light-dark(#f3ecdb,#2a3346);stroke-width:5px;stroke-linejoin:round}
+.map text.cty{font-style:italic;font-weight:500;font-size:15px;fill:var(--soft)}
+.map text.seat{font-size:15px;font-style:italic;fill:var(--soft);font-weight:500}
+.place{background:var(--pale2);border-radius:14px;padding:clamp(20px,3vw,32px);position:sticky;top:80px}
+.place .kind{color:var(--soft);font-style:italic;margin:0 0 4px}
+.place h3{font-size:clamp(30px,3.6vw,40px);color:var(--rose)}
+.place blockquote{margin:16px 0 0;padding-left:14px;border-left:2px solid var(--line);font-style:italic;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.chips button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:40px;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
+
+/* invitation */
+#invitacion{background:var(--deep);color:#eef2f8}
+#invitacion .wrap{display:grid;place-items:center;text-align:center}
+.inv{background:var(--paper);color:var(--pink);max-width:600px;width:100%;padding:clamp(34px,6vw,64px) clamp(22px,5vw,56px);border-radius:4px;position:relative;box-shadow:0 30px 60px #00000059}
+.inv::before{content:"";position:absolute;inset:12px;border:1px solid #b9a98a;pointer-events:none}
+.inv::after{content:"";position:absolute;inset:18px;border:3px double #c8b896;pointer-events:none}
+.inv .orn{width:150px;height:28px;margin:0 auto 10px;display:block;color:#a8324d}
+.inv .small{font-style:italic;color:#6b5d4b;margin:0}
+.inv .from{font-family:"Pinyon Script",cursive;font-size:clamp(40px,7vw,56px);line-height:1.1;margin:.2em 0 .1em}
+.inv .what{font-family:"Cormorant Garamond",serif;font-size:clamp(28px,4.4vw,38px);font-weight:600;line-height:1.1;margin:.4em 0 .3em}
+.inv .when{font-size:19px;margin:0}
+.inv .rsvp{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px;position:relative;z-index:1}
+.inv .btn{color:#3b3328}
+.inv .btn.fill{background:#a8324d;border-color:#a8324d;color:#fff}
+.inv .wink{margin:22px 0 0;font-size:15px;font-style:italic;color:#6b5d4b}
+.reply{min-height:1.6em;margin-top:22px;font-style:italic}
+footer{background:var(--deep);color:#b7c2d3;text-align:center;padding:0 16px 40px;font-style:italic;font-size:15px}
+
+@media(max-width:820px){
+ #carta .wrap,#quiz .wrap,.mapgrid{grid-template-columns:minmax(0,1fr)}
+ #carta .wrap{min-height:0}
+ .stage{min-height:320px}
+ .place{position:static}
+ .cameo{display:none}
+}
+@media(max-width:480px){.result{grid-template-columns:minmax(0,1fr)}.result svg{width:90px;height:112px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Secciones"><div class="wrap">
+<a href="#carta">La carta</a><a href="#quiz">¿Qué personaje eres?</a><a href="#citas">Citas</a><a href="#mapa">El mapa</a><a href="#invitacion">Una invitación</a>
+</div></nav>
+
+<header id="carta" class="band">
+<svg class="cameo" style="right:-60px;top:-40px;width:260px" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2"><circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="80" stroke-dasharray="3 6"/></g><g fill="#fff"><path d="M100 40c-12 18-30 26-30 48 0 16 14 26 30 26s30-10 30-26c0-22-18-30-30-48z" opacity=".6"/><path d="M60 150c14-10 26-14 40-14s26 4 40 14c-8 10-22 16-40 16s-32-6-40-16z" opacity=".6"/></g></svg>
+<div class="wrap">
+ <div>
+  <h1><span class="script">Para una lectora de Longbourn</span>Una carta que llega a tiempo</h1>
+  <p class="lede">Elizabeth recibió la suya en el sendero de Rosings, a las ocho de la mañana. Esta es más breve, no trae malas noticias y no hace falta leerla dos veces para perdonar a nadie.</p>
+  <p class="lede">Rompe el lacre cuando quieras.</p>
+ </div>
+ <div class="stage">
+  <button class="env" id="env" aria-label="Abrir la carta">
+   <span class="back"></span>
+   <span class="letter">Querida amiga</span>
+   <span class="front"></span>
+   <span class="addr" id="addr">A la señorita lectora</span>
+   <span class="flap"></span>
+   <span class="seal" id="sealTxt">H</span>
+  </button>
+  <article class="paper" id="paper" aria-live="polite">
+   <button class="again" id="again">Volver a cerrar</button>
+   <p class="date" id="lDate"></p>
+   <p class="hello" id="lHello"></p>
+   <div id="lBody"></div>
+   <p class="sign" id="lSign"></p>
+   <p class="ps" id="lPs"></p>
+  </article>
+  <p class="hint" id="hint">Toca el sobre para abrirlo</p>
+ </div>
+</div>
+</header>
+
+<section id="quiz" class="band">
+<div class="wrap">
+ <div>
+  <h2>¿Qué personaje de la novela eres?</h2>
+  <p class="lede">Siete preguntas, sin trampa y sin la señora Bennet mirando. Contesta lo primero que te salga.</p>
+  <div class="steps" id="steps" aria-hidden="true"></div>
+ </div>
+ <div class="qcard" id="qcard" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="citas" class="band">
+<div class="wrap">
+ <h2>Frases que me hicieron pensar en ti</h2>
+ <p class="lede">Sacadas de la traducción española, con su capítulo. Debajo de cada una, el porqué.</p>
+ <div class="qs" id="qs"></div>
+</div>
+</section>
+
+<section id="mapa" class="band">
+<div class="wrap">
+ <h2>De Longbourn a Pemberley</h2>
+ <p class="lede">La novela cabe en un puñado de lugares. Toca uno para recordar qué pasó allí.</p>
+ <div class="mapgrid">
+  <svg class="map" id="map" viewBox="0 0 600 760" role="group" aria-label="Mapa ilustrado de los lugares de la novela">
+   <defs><pattern id="waves" width="40" height="16" patternUnits="userSpaceOnUse"><path d="M0 8q10-7 20 0t20 0" class="sea"/></pattern></defs>
+   <rect width="600" height="760" fill="url(#waves)" opacity=".7"/>
+   <path class="land" d="M250 30C300 20 360 60 380 120C400 190 430 250 470 300C520 330 578 360 572 430C566 482 522 500 520 520C500 532 470 535 450 545C482 556 542 566 546 602C550 642 520 680 470 690C420 700 360 712 300 706C240 700 180 712 120 726C80 736 40 746 28 736C40 710 90 690 130 670C160 650 190 620 200 590C180 572 150 576 128 560C108 540 140 500 120 470C90 440 100 380 140 350C170 330 190 300 180 260C170 210 200 150 220 100C230 70 220 45 250 30Z"/>
+   <g id="hills"></g><g id="trees"></g>
+   <path class="river" d="M215 560C260 548 300 560 340 548C370 540 390 552 420 546C440 542 452 545 470 540"/>
+   <path class="road" id="road" d="M355 422L335 470M355 422L398 448M335 470L405 540M405 540L490 586M490 586L405 540M355 422C330 330 300 240 300 160M300 160L348 196M355 422L405 690"/>
+   <text class="cty" x="250" y="108">Derbyshire</text>
+   <text class="cty" x="430" y="400">Hertfordshire</text>
+   <text class="cty" x="500" y="640">Kent</text>
+   <text class="cty" x="330" y="740">Sussex</text>
+   <g id="pins"></g>
+   <g transform="translate(90 120)" aria-hidden="true"><circle r="34" fill="none" stroke="var(--line)" stroke-width="1.5"/><path d="M0-30L7 0L0 30L-7 0Z" fill="var(--rose)" opacity=".8"/><path d="M-30 0L0-6L30 0L0 6Z" fill="var(--soft)" opacity=".5"/><text y="-40" text-anchor="middle" class="seat">N</text></g>
+  </svg>
+  <aside class="place" id="place" aria-live="polite"></aside>
+ </div>
+</div>
+</section>
+
+<section id="invitacion" class="band">
+<div class="wrap">
+ <div class="inv">
+  <svg class="orn" viewBox="0 0 150 28" aria-hidden="true"><path d="M5 14h45M100 14h45" stroke="currentColor" stroke-width="1.2"/><path d="M75 4c-6 5-14 5-18 10 4 5 12 5 18 10 6-5 14-5 18-10-4-5-12-5-18-10z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="75" cy="14" r="2.5" fill="currentColor"/></svg>
+  <p class="from" id="iFrom"></p>
+  <p class="small">tiene el gusto de invitarla a</p>
+  <p class="what" id="iWhat"></p>
+  <p class="when" id="iWhen"></p>
+  <p class="when" id="iWhere"></p>
+  <div class="rsvp">
+   <a class="btn fill" id="yes" href="#" target="_blank" rel="noopener">Acepto encantada</a>
+   <a class="btn" id="later" href="#" target="_blank" rel="noopener">Mejor otro día</a>
+  </div>
+  <p class="small" style="margin-top:22px">Se ruega respuesta</p>
+  <p class="wink">Prometo comportarme mejor que el señor Darcy en el baile de Meryton.</p>
+ </div>
+ <p class="reply" id="reply"></p>
+</div>
+</section>
+<footer>Con todo el respeto a la señorita Austen, que lo escribió mejor.</footer>
+
+<script>
+{
+/* =====================================================================
+   TEXTOS PERSONALES. Cambia lo que va entre comillas.
+   ===================================================================== */
+const CONFIG = {
+  firma: "Hugo",
+  inicial: "H",
+  sobre: "A la señorita lectora",
+  fecha: "Escrita una tarde de diciembre",
+  saludo: "Querida amiga:",
+  carta: [
+    "No te alarmes al recibir esta carta: no pienso declarar nada apoyado en la repisa de una chimenea, ni acusarte de dos ofensas de naturaleza muy diversa.",
+    "Solo quería hacer algo a la altura de lo mucho que te brilla la cara cuando hablas de este libro. Así que he pasado unas cuantas tardes entre Longbourn y Pemberley, intentando entender qué tiene esta historia para que la quieras tanto.",
+    "Creo que ya lo sé: va de dos personas que se equivocan al juzgarse y tienen el valor de cambiar de opinión. Eso, y que Elizabeth es la persona más divertida de toda la novela. Me recuerda a alguien.",
+    "Abajo te he dejado un test, unas cuantas frases y un mapa. Y al final, una invitación. Sin presión: puedes contestarla como contestaría Elizabeth, con toda la franqueza del mundo."
+  ],
+  posdata: "P. D.: Lo he releído una vez antes de enviarlo. Darcy lo habría reescrito tres.",
+  notaQuiz: "Sea cual sea tu resultado, yo ya tenía mi respuesta antes de que empezaras: eres la que mejor conversación tiene de todo el condado.",
+  // Una nota por cita, en el mismo orden que las citas de abajo
+  notasCitas: [
+    "Porque tú también lo crees, y lo dices con la misma convicción que si fuera ley.",
+    "Porque conmigo hiciste justo lo contrario: me diste una primera impresión estupenda y no la has estropeado.",
+    "Porque eres la única persona que conozco que defendería esta frase en una discusión.",
+    "Porque es exactamente lo que pasa cuando una amistad se va haciendo importante.",
+    "Porque me lo aplico: de este año pienso recordar sobre todo las conversaciones contigo.",
+    "Porque a veces una conversación cambia la opinión que uno tiene de sí mismo. A mí me ha pasado hablando contigo."
+  ],
+  invitacion: {
+    que: "Una tarde de libros y café",
+    cuando: "El sábado que tú elijas, a media tarde",
+    donde: "Primero la librería, luego el café de al lado",
+    whatsapp: "" // tu número con prefijo, sin + ni espacios (ej. 34600111222). Vacío: ella elige el chat.
+  }
+};
+
+/* ---------- carta ---------- */
+const $ = id => document.getElementById(id);
+const env = $('env'), paper = $('paper'), hint = $('hint');
+$('addr').textContent = CONFIG.sobre;
+$('sealTxt').textContent = CONFIG.inicial;
+$('lDate').textContent = CONFIG.fecha;
+$('lHello').textContent = CONFIG.saludo;
+CONFIG.carta.forEach(t => { const p = document.createElement('p'); p.textContent = t; $('lBody').appendChild(p); });
+$('lSign').textContent = CONFIG.firma;
+$('lPs').textContent = CONFIG.posdata;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+env.addEventListener('click', () => {
+  env.classList.add('open'); hint.style.visibility = 'hidden';
+  setTimeout(() => { env.style.display = 'none'; paper.classList.add('show'); }, reduce ? 0 : 1300);
+});
+$('again').addEventListener('click', () => {
+  paper.classList.remove('show'); env.style.display = ''; env.classList.remove('open'); hint.style.visibility = ''; env.focus();
+});
+
+/* ---------- quiz ---------- */
+const Q = [
+  ["Te invitan a un baile en Meryton. ¿Qué haces?", [
+    ["Voy, y me paso la noche comentando a la gente con mi mejor amiga", "liz"],
+    ["Bailo con quien me lo pida y pienso bien de todos", "jane"],
+    ["Me quedo junto a la pared hasta que alguien interesante me hable", "darcy"],
+    ["Bailo todas las piezas: para eso es un baile", "bingley"],
+    ["Mejor me quedo en casa con un libro", "bennet"]]],
+  ["Alguien te causa una mala primera impresión…", [
+    ["Lo comento con gracia y espero a ver si me equivoco", "liz"],
+    ["Seguro que tenía un mal día", "jane"],
+    ["La anoto. Mi buena opinión, una vez perdida, se pierde para siempre", "darcy"],
+    ["¿Mala impresión? Si todo el mundo es encantador", "bingley"],
+    ["Me sirve de entretenimiento para toda la semana", "bennet"]]],
+  ["Tu plan perfecto de domingo:", [
+    ["Un paseo largo por el campo, aunque acabe con el bajo del vestido embarrado", "liz"],
+    ["Una tarde tranquila con mi hermana", "jane"],
+    ["Mi biblioteca, sin visitas", "darcy"],
+    ["Organizar una cena con mucha gente", "bingley"],
+    ["Mi biblioteca, y que nadie me hable de matrimonios", "bennet"]]],
+  ["En una discusión, tu arma es…", [
+    ["La ironía", "liz"],
+    ["La paciencia", "jane"],
+    ["Una carta de dos pliegos muy bien argumentada", "darcy"],
+    ["Darle la razón a todos", "bingley"],
+    ["Un comentario seco que nadie ve venir", "bennet"]]],
+  ["¿Qué defecto reconoces?", [
+    ["Juzgo deprisa", "liz"],
+    ["Me cuesta ver la maldad en nadie", "jane"],
+    ["El orgullo, aunque lo llamo carácter", "darcy"],
+    ["Me dejo convencer con demasiada facilidad", "bingley"],
+    ["Me río de lo que debería tomarme en serio", "bennet"]]],
+  ["Te declaran su amor de una forma bastante ofensiva. ¿Respuesta?", [
+    ["Le digo exactamente lo que pienso, y con buena prosa", "liz"],
+    ["Le rechazo con tanta dulzura que casi me da las gracias", "jane"],
+    ["Nunca haría una declaración así… creo", "darcy"],
+    ["Me pongo tan nerviosa que acepto por educación", "bingley"],
+    ["Que hable con mi padre. O mejor, que no", "bennet"]]],
+  ["¿Qué lugar de la novela elegirías para vivir?", [
+    ["Longbourn, con todo su caos", "liz"],
+    ["Netherfield, con buena compañía", "jane"],
+    ["Pemberley, sin dudarlo", "darcy"],
+    ["Londres, en temporada", "bingley"],
+    ["Cualquiera con un despacho que cierre con llave", "bennet"]]]
+];
+const R = {
+  liz: ["Elizabeth Bennet", "Ingeniosa, rápida y con opiniones firmes, aunque no te importa cambiarlas cuando descubres que te equivocaste. Paseas sola, lees mucho y te ríes de lo ridículo sin perder la ternura."],
+  jane: ["Jane Bennet", "Ves lo mejor de cada persona y casi siempre aciertas. Tu calma es una fuerza que los demás tardan en reconocer, pero todos acaban apoyándose en ti."],
+  darcy: ["Fitzwilliam Darcy", "Reservada por fuera y muy leal por dentro. Te cuesta la primera conversación, pero cuando alguien te importa, harías cualquier cosa por esa persona sin pedir que se sepa."],
+  bingley: ["Charles Bingley", "Alegre, generosa y encantada con casi todo. Llenas cualquier salón de buen humor, y tu corazón es tan grande que a veces te lo tienen que recordar."],
+  bennet: ["El señor Bennet", "Tienes el humor más afilado de la casa y una biblioteca que defiendes como una fortaleza. Pocas cosas te alteran; casi todas te divierten."]
+};
+const steps = $('steps'), qc = $('qcard');
+steps.innerHTML = Q.map(() => '<i></i>').join('');
+let qi = 0, score = {};
+const portrait = c => `<svg viewBox="0 0 120 150" aria-hidden="true"><ellipse cx="60" cy="75" rx="56" ry="71" fill="var(--card)" stroke="var(--rose)" stroke-width="2"/><ellipse cx="60" cy="75" rx="49" ry="64" fill="none" stroke="var(--line)" stroke-dasharray="2 5"/>${
+  c === 'darcy' || c === 'bingley' || c === 'bennet'
+  ? '<path d="M60 36c-13 0-21 9-21 22 0 9 5 17 12 20l-2 8c-14 3-24 11-28 26h78c-4-15-14-23-28-26l-2-8c7-3 12-11 12-20 0-13-8-22-21-22z" fill="var(--soft)" opacity=".75"/><path d="M48 100l12 10 12-10" fill="none" stroke="var(--card)" stroke-width="3"/>'
+  : '<path d="M60 32c-15 0-24 10-23 24 0 8 3 14 8 18l-1 10c-15 3-24 12-28 28h88c-4-16-13-25-28-28l-1-10c5-4 8-10 8-18 1-14-8-24-23-24z" fill="var(--soft)" opacity=".75"/><circle cx="60" cy="30" r="9" fill="var(--soft)" opacity=".75"/>'}</svg>`;
+const drawQ = () => {
+  [...steps.children].forEach((s, i) => s.classList.toggle('on', i < qi));
+  if (qi >= Q.length) return drawR();
+  const [t, opts] = Q[qi];
+  qc.innerHTML = `<p class="n">Pregunta ${qi + 1} de ${Q.length}</p><h3></h3><div class="opts"></div>`;
+  qc.querySelector('h3').textContent = t;
+  const box = qc.querySelector('.opts');
+  opts.forEach(([label, k]) => {
+    const b = document.createElement('button'); b.textContent = label;
+    b.addEventListener('click', () => { score[k] = (score[k] || 0) + 1; qi++; drawQ(); });
+    box.appendChild(b);
+  });
+};
+const drawR = () => {
+  const best = Object.keys(R).reduce((a, k) => (score[k] || 0) > (score[a] || 0) ? k : a, 'liz');
+  const [name, desc] = R[best];
+  qc.innerHTML = `<div class="result">${portrait(best)}<div><p class="n">Eres…</p><p class="who"></p><p class="d"></p><p class="note"></p><button class="btn" id="redo">Repetir el test</button></div></div>`;
+  qc.querySelector('.who').textContent = name;
+  qc.querySelector('.d').textContent = desc;
+  qc.querySelector('.note').textContent = CONFIG.notaQuiz + ' ' + CONFIG.firma;
+  $('redo').addEventListener('click', () => { qi = 0; score = {}; drawQ(); });
+};
+drawQ();
+
+/* ---------- citas (texto de la traducción del PDF) ---------- */
+const C = [
+  ["Bien mirado, creo que no hay nada tan divertido como leer. Cualquier otra cosa en seguida te cansa, pero un libro, nunca.", "Caroline Bingley", "Capítulo XI"],
+  ["No está mal, aunque no es lo bastante guapa como para tentarme.", "Darcy, sobre Elizabeth, en el baile de Meryton", "Capítulo III"],
+  ["Yo siempre he considerado que la poesía es el alimento del amor.", "Darcy", "Capítulo IX"],
+  ["No puedo concretar la hora, ni el sitio, ni la mirada, ni las palabras que pusieron los cimientos de mi amor. Hace bastante tiempo.", "Darcy, al final de la novela", "Capítulo LX"],
+  ["Ha de aprender mi filosofía. Del pasado no tiene usted que recordar más que lo placentero.", "Elizabeth", "Capítulo LVIII"],
+  ["Hasta este momento no me conocía a mí misma.", "Elizabeth, tras leer la carta", "Capítulo XXXVI"]
+];
+$('qs').innerHTML = C.map((c, i) => `<article class="q"><blockquote></blockquote><p class="src"></p><button aria-expanded="false" data-i="${i}">¿Por qué esta?</button><div class="mine"><div><p></p></div></div></article>`).join('');
+[...$('qs').children].forEach((el, i) => {
+  el.querySelector('blockquote').textContent = C[i][0];
+  el.querySelector('.src').textContent = C[i][1] + ' · ' + C[i][2];
+  el.querySelector('.mine p').textContent = CONFIG.notasCitas[i] || '';
+  const b = el.querySelector('button');
+  b.addEventListener('click', () => {
+    const o = el.classList.toggle('open');
+    b.setAttribute('aria-expanded', o); b.textContent = o ? 'Ocultar' : '¿Por qué esta?';
+  });
+});
+
+/* ---------- mapa ---------- */
+const P = [
+  {id:"longbourn", n:"Longbourn", x:355, y:422, lx:-12, ly:-18, a:"end", k:"La casa de los Bennet · Hertfordshire",
+   t:"Cinco hermanas, una madre con nervios y un padre que se esconde en la biblioteca. Aquí empieza todo, con la noticia de que Netherfield se ha alquilado, y aquí vuelve Darcy al final para preguntar si los sentimientos de Elizabeth siguen siendo los mismos que en abril.",
+   c:"Si sus sentimientos son aún los mismos que en el pasado abril, dígamelo de una vez."},
+  {id:"meryton", n:"Meryton", x:398, y:448, lx:16, ly:6, a:"start", k:"El pueblo · Hertfordshire",
+   t:"El baile de los comentarios. Darcy declara a Elizabeth poco digna de un baile, ella lo oye y lo convierte en su mejor anécdota. También es el pueblo de los oficiales, de las cintas y de Wickham.",
+   c:"No está mal, aunque no es lo bastante guapa como para tentarme."},
+  {id:"netherfield", n:"Netherfield", x:335, y:470, lx:-14, ly:20, a:"end", k:"La finca alquilada por Bingley · Hertfordshire",
+   t:"Elizabeth llega a pie y con el vestido embarrado para cuidar a Jane. Días de libros, cartas y pullas en el salón. Más tarde, el baile en el que Darcy y Elizabeth discuten mientras bailan.",
+   c:"¿Prefieres leer a jugar? Es muy extraño."},
+  {id:"londres", n:"Londres", x:405, y:540, lx:16, ly:-8, a:"start", k:"Gracechurch Street, casa de los Gardiner",
+   t:"Jane pasa el invierno con los tíos esperando a Bingley, que no aparece. Al final, es aquí donde Darcy resuelve en secreto el desastre de Lydia y Wickham.",
+   c:""},
+  {id:"hunsford", n:"Hunsford", x:490, y:586, lx:0, ly:30, a:"middle", k:"La casa parroquial, junto a Rosings · Kent",
+   t:"La primera declaración, la peor de la literatura inglesa. A la mañana siguiente, en el sendero del parque, Darcy entrega su carta de dos pliegos escritos con letra apretada.",
+   c:"He luchado en vano. Ya no puedo más. Soy incapaz de contener mis sentimientos."},
+  {id:"pemberley", n:"Pemberley", x:300, y:160, lx:16, ly:-12, a:"start", k:"La finca de Darcy · Derbyshire",
+   t:"Elizabeth visita la casa creyendo que él no está. Él aparece, más amable de lo que ella podía imaginar, y ella empieza a entender lo que podría significar ser la señora de Pemberley.",
+   c:"Jamás había visto un lugar más favorecido por la naturaleza."},
+  {id:"lambton", n:"Lambton", x:348, y:196, lx:16, ly:18, a:"start", k:"El pueblo de la señora Gardiner · Derbyshire",
+   t:"En la posada, Elizabeth recibe las cartas de Jane: Lydia se ha fugado con Wickham. Darcy está delante cuando se entera, y se marcha sin decir lo que piensa hacer.",
+   c:"Mi hermana menor nos ha abandonado, se ha fugado."},
+  {id:"brighton", n:"Brighton", x:405, y:690, lx:0, ly:-22, a:"middle", k:"El campamento de los oficiales · Sussex",
+   t:"El sueño de Lydia y Kitty: un campamento lleno de uniformes. Lydia va de invitada de la señora Forster y vuelve, por así decirlo, casada.",
+   c:"¡Si al menos pudiéramos ir a Brighton!"}
+];
+const NS = 'http://www.w3.org/2000/svg', mk = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+const hills = $('hills');
+[[250,140,60],[300,118,70],[350,140,56],[220,175,44],[380,175,40]].forEach(([x,y,w]) => {
+  hills.appendChild(mk('path', {class:'hill', d:`M${x-w} ${y}Q${x} ${y-w*.9} ${x+w} ${y}Z`}));
+  hills.appendChild(mk('path', {class:'hillsh', d:`M${x} ${y-w*.45}Q${x+w*.5} ${y-w*.25} ${x+w} ${y}L${x+w*.2} ${y}Z`}));
+});
+const trees = $('trees');
+[[275,195],[290,200],[262,205],[320,215],[300,222],[310,440],[300,455],[318,462],[430,625],[445,632],[230,400],[245,410],[200,470],[470,470],[485,480],[300,610],[315,620],[250,640],[420,300],[435,310]].forEach(([x,y]) => {
+  trees.appendChild(mk('rect', {x:x-1.5, y:y, width:3, height:9, fill:'var(--soft)', opacity:.5}));
+  trees.appendChild(mk('circle', {class:'tree', cx:x, cy:y-2, r:9}));
+  trees.appendChild(mk('path', {class:'treesh', d:`M${x} ${y-11}A9 9 0 0 1 ${x} ${y+7}Z`}));
+});
+const pins = $('pins'), place = $('place');
+const chips = document.createElement('div'); chips.className = 'chips';
+const show = id => {
+  const p = P.find(q => q.id === id) || P[0];
+  place.innerHTML = '<p class="kind"></p><h3></h3><p class="t"></p><blockquote></blockquote>';
+  place.querySelector('.kind').textContent = p.k;
+  place.querySelector('h3').textContent = p.n;
+  place.querySelector('.t').textContent = p.t;
+  const bq = place.querySelector('blockquote'); bq.textContent = '«' + p.c + '»'; bq.hidden = !p.c;
+  place.appendChild(chips);
+  pins.querySelectorAll('.pin').forEach(g => g.classList.toggle('on', g.dataset.id === p.id));
+  chips.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === p.id));
+};
+P.forEach(p => {
+  const g = mk('g', {class:'pin', tabindex:0, role:'button', 'aria-label':p.n, transform:`translate(${p.x} ${p.y})`});
+  g.dataset.id = p.id;
+  g.appendChild(mk('circle', {class:'o', r:11}));
+  g.appendChild(mk('circle', {class:'i', r:4}));
+  const tx = mk('text', {x:p.lx, y:p.ly, 'text-anchor':p.a}); tx.textContent = p.n; g.appendChild(tx);
+  g.addEventListener('click', () => show(p.id));
+  g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(p.id); } });
+  pins.appendChild(g);
+  const b = document.createElement('button'); b.textContent = p.n; b.dataset.id = p.id;
+  b.addEventListener('click', () => show(p.id));
+  chips.appendChild(b);
+});
+show('longbourn');
+
+/* ---------- invitación ---------- */
+const inv = CONFIG.invitacion;
+$('iFrom').textContent = CONFIG.firma;
+$('iWhat').textContent = inv.que;
+$('iWhen').textContent = inv.cuando;
+$('iWhere').textContent = inv.donde;
+const wa = txt => 'https://wa.me/' + (inv.whatsapp || '') + '?text=' + encodeURIComponent(txt);
+$('yes').href = wa('Acepto encantada la invitación: ' + inv.que + '. ¿Qué día te viene bien?');
+$('later').href = wa('Me encantaría, pero mejor otro día. ¿Te propongo uno?');
+$('yes').addEventListener('click', () => { $('reply').textContent = 'Respuesta enviada con la cortesía debida. Que la señora Bennet no se entere.'; });
+$('later').addEventListener('click', () => { $('reply').textContent = 'Anotado. Elizabeth también se tomó su tiempo.'; });
+}
+</script>
+</body>
+</html>
